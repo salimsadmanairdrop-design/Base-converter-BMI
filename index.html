@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Utility Tools | Salim Sadman Shoron</title>
+<style>
+    body{
+        margin:0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+        color:#fff;
+    }
+    header{
+        text-align:center;
+        padding:20px;
+        font-size:26px;
+        font-weight:bold;
+    }
+    .container{
+        max-width:900px;
+        margin:auto;
+        padding:20px;
+    }
+    .card{
+        background:rgba(255,255,255,0.12);
+        border-radius:15px;
+        padding:20px;
+        margin-bottom:25px;
+        box-shadow:0 10px 30px rgba(0,0,0,.3);
+    }
+    h2{
+        text-align:center;
+        margin-bottom:15px;
+    }
+    input, select, button{
+        width:100%;
+        padding:12px;
+        margin:8px 0;
+        border:none;
+        border-radius:8px;
+        font-size:16px;
+    }
+    button{
+        background:#00c6ff;
+        color:#000;
+        font-weight:bold;
+        cursor:pointer;
+    }
+    button:hover{
+        background:#00eaff;
+    }
+    .result{
+        margin-top:10px;
+        padding:10px;
+        background:rgba(0,0,0,.3);
+        border-radius:8px;
+        text-align:center;
+        font-size:18px;
+    }
+    footer{
+        text-align:center;
+        padding:15px;
+        background:rgba(0,0,0,.4);
+        font-size:14px;
+    }
+    footer a{
+        color:#00eaff;
+        text-decoration:none;
+        font-weight:bold;
+    }
+
+    /* Notification */
+    .notify{
+        position:fixed;
+        top:20px;
+        right:20px;
+        background:#fff;
+        color:#000;
+        padding:15px 20px;
+        border-radius:12px;
+        box-shadow:0 10px 25px rgba(0,0,0,.4);
+        display:none;
+        z-index:999;
+        animation:slide 0.5s;
+    }
+    .notify a{
+        color:#007bff;
+        font-weight:bold;
+        text-decoration:none;
+    }
+    @keyframes slide{
+        from{transform:translateX(100px);opacity:0}
+        to{transform:translateX(0);opacity:1}
+    }
+</style>
+</head>
+<body>
+
+<header>⚙️ Utility Tools</header>
+
+<div class="container">
+
+    <!-- Base Converter -->
+    <div class="card">
+        <h2>🔢 Base Converter</h2>
+        <input type="text" id="baseInput" placeholder="Enter Number">
+        <select id="fromBase">
+            <option value="2">Binary (2)</option>
+            <option value="8">Octal (8)</option>
+            <option value="10" selected>Decimal (10)</option>
+            <option value="16">Hexadecimal (16)</option>
+        </select>
+        <select id="toBase">
+            <option value="2">Binary (2)</option>
+            <option value="8">Octal (8)</option>
+            <option value="10">Decimal (10)</option>
+            <option value="16" selected>Hexadecimal (16)</option>
+        </select>
+        <button onclick="convertBase()">Convert</button>
+        <div class="result" id="baseResult"></div>
+    </div>
+
+    <!-- BMI Calculator -->
+    <div class="card">
+        <h2>⚖️ BMI Calculator</h2>
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <input type="number" id="height" placeholder="Height (cm)">
+        <button onclick="calculateBMI()">Calculate BMI</button>
+        <div class="result" id="bmiResult"></div>
+    </div>
+
+</div>
+
+<footer>
+    Made by <a href="https://www.facebook.com/salimsadmanshoron" target="_blank">
+    Salim Sadman Shoron</a>
+</footer>
+
+<!-- Notification -->
+<div class="notify" id="notify">
+    👉 <a href="https://www.facebook.com/salimsadmanshoron" target="_blank">
+    Follow Him – Salim Sadman Shoron</a>
+</div>
+
+<script>
+function showNotify(){
+    const n = document.getElementById("notify");
+    n.style.display = "block";
+    setTimeout(()=>{ n.style.display="none"; },4000);
+}
+
+// Base Convert
+function convertBase(){
+    let num = document.getElementById("baseInput").value;
+    let from = parseInt(document.getElementById("fromBase").value);
+    let to = parseInt(document.getElementById("toBase").value);
+
+    try{
+        let decimal = parseInt(num, from);
+        let result = decimal.toString(to).toUpperCase();
+        document.getElementById("baseResult").innerText =
+        `Result: ${result} (Base ${to})`;
+        showNotify();
+    }catch{
+        document.getElementById("baseResult").innerText = "Invalid Number!";
+    }
+}
+
+// BMI
+function calculateBMI(){
+    let w = document.getElementById("weight").value;
+    let h = document.getElementById("height").value / 100;
+    if(w && h){
+        let bmi = (w/(h*h)).toFixed(2);
+        let status = "";
+
+        if(bmi < 18.5) status = "Underweight (দুর্বল)";
+        else if(bmi < 25) status = "Normal (সুস্থ)";
+        else if(bmi < 30) status = "Overweight (অতিরিক্ত ওজন)";
+        else status = "Obese (ঝুঁকিপূর্ণ)";
+
+        document.getElementById("bmiResult").innerText =
+        `BMI: ${bmi} → ${status}`;
+        showNotify();
+    }
+}
+
+// Show notification on page load
+window.onload = showNotify;
+</script>
+
+</body>
+</html>
